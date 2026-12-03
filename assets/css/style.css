@@ -30,6 +30,7 @@
   --warn: #e6c36a;
 
   --font-display: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-heading: "Postmaster", "Chakra Petch", sans-serif;
   --font-body: "Montserrat", "Segoe UI", system-ui, sans-serif;
 
   --wrap: 1180px;
@@ -89,9 +90,9 @@ a {
 }
 
 .display {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-style: italic;
-  font-weight: 700;
+  font-weight: 200;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.05;
@@ -128,8 +129,14 @@ a {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6 {
   margin: 0 0 0.6em;
+  /* Alla rubriker i Postmaster (finns bara i en vikt, därav 200). */
+  font-family: var(--font-heading);
+  font-weight: 200;
 }
 
 p {
@@ -203,10 +210,10 @@ body:not([data-page="home"]) .site-header {
   line-height: 1;
 }
 .brand-mark {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-style: italic;
-  font-weight: 700;
-  font-size: 1.45rem;
+  font-weight: 200;
+  font-size: 1.6rem;
   letter-spacing: 0.06em;
 }
 .brand-sub {
@@ -271,7 +278,7 @@ body:not([data-page="home"]) .site-header {
   transition: transform 0.25s, opacity 0.25s;
 }
 
-/* Fem menyval ryms inte på en rad under ca 1180 px; då blir det hamburgermeny. */
+/* Sex menyval ryms inte på en rad under ca 1180 px; då blir det hamburgermeny. */
 @media (max-width: 1180px) {
   /* backdrop-filter skulle låsa den fasta menyn inuti sidhuvudet */
   .site-header.is-scrolled,
@@ -654,9 +661,11 @@ body:not([data-page="home"]) .site-header {
 }
 .parts th {
   text-align: left;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 200;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--bg);
   background: var(--text);
@@ -937,13 +946,20 @@ body:not([data-page="home"]) .site-header {
   font-size: clamp(1.8rem, 4vw, 3rem);
 }
 .statement {
-  font-size: clamp(1.3rem, 2.6vw, 2rem);
-  line-height: 1.4;
-  max-width: 24em;
-  font-weight: 500;
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  max-width: 26em;
 }
+/* Postmaster saknar fetstil, så "once" markeras med en understrykning i stället. */
 .statement strong {
-  color: var(--accent);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 .cards {
@@ -973,7 +989,7 @@ a.card:hover {
   margin-bottom: 14px;
 }
 .card h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1228,7 +1244,7 @@ a.card:hover {
   width: 42%;
 }
 .h-small {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -1298,7 +1314,7 @@ a.card:hover {
   color: var(--muted);
 }
 .steps h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-style: italic;
   text-transform: uppercase;
   letter-spacing: 0.06em;

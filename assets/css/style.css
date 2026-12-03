@@ -1,0 +1,1429 @@
+/* Ultim8HP — gemensam stil för alla sidor */
+
+/* Postmaster finns bara i vikten 400. Intervallet 100–400 gör att
+   font-weight 200 använder samma fil i stället för ett syntetiskt typsnitt. */
+@font-face {
+  font-family: "Postmaster";
+  src: url("../fonts/postmaster.ttf") format("truetype");
+  font-weight: 100 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Postmaster";
+  src: url("../fonts/postmasterital.ttf") format("truetype");
+  font-weight: 100 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #050506;
+  --surface: #0d0e10;
+  --surface-2: #15171a;
+  --line: #24272c;
+  --text: #ececec;
+  --muted: #9a9ea5;
+  --accent: #ffffff;
+  --metal: linear-gradient(180deg, #ffffff 0%, #c9ccd1 45%, #7d828a 100%);
+  --ok: #8fd19e;
+  --warn: #e6c36a;
+
+  --font-display: "Chakra Petch", "Segoe UI", sans-serif;
+  --font-body: "Montserrat", "Segoe UI", system-ui, sans-serif;
+
+  --wrap: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 72px;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Bakgrund "ENGINEERED BY DOMIWORKS": en enda bild som täcker skärmen
+   och står still vid scroll. Den upprepas aldrig, så ingen skarv uppstår. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg) url("../img/background.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.metal {
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.6em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+/* ---------- Knappar ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.85em 1.6em;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover,
+.btn:focus-visible {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn-solid {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  background: transparent;
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Sidhuvud ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.site-header.is-scrolled,
+body:not([data-page="home"]) .site-header {
+  background: rgba(5, 5, 6, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.brand-mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+}
+.brand-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.site-nav > a {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.site-nav > a:hover,
+.site-nav > a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+.nav-social,
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-left: 8px;
+}
+.social {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.social:hover {
+  color: var(--text);
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--text);
+}
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  margin: 5px 0;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+/* Fem menyval ryms inte på en rad under ca 1180 px; då blir det hamburgermeny. */
+@media (max-width: 1180px) {
+  /* backdrop-filter skulle låsa den fasta menyn inuti sidhuvudet */
+  .site-header.is-scrolled,
+  body:not([data-page="home"]) .site-header {
+    backdrop-filter: none;
+    background: rgba(5, 5, 6, 0.97);
+  }
+  .nav-toggle {
+    display: block;
+    z-index: 2;
+  }
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    background: rgba(5, 5, 6, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+  }
+  .site-nav > a {
+    font-size: 1.2rem;
+  }
+  .nav-social {
+    margin: 16px 0 0;
+  }
+  body.nav-open {
+    overflow: hidden;
+  }
+  body.nav-open .site-nav {
+    opacity: 1;
+    visibility: visible;
+  }
+  body.nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  body.nav-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  body.nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* ---------- Startsida: hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: calc(var(--header-h) + 24px) 0 48px;
+  overflow: hidden;
+}
+.hero::after {
+  /* ljuskägla bakom produkten */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: min(1100px, 140vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 60%);
+  z-index: -1;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  margin-bottom: 0.3em;
+}
+.hero-lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--muted);
+  max-width: 34em;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+/* Vitgrå metallruta: svart text, rubrik i Postmaster. Används med klassen .metal-box. */
+.hero-intro {
+  max-width: 860px;
+  margin: clamp(40px, 6vw, 72px) auto 0;
+}
+.metal-box {
+  container-type: inline-size;
+  background: var(--metal); /* samma vit-grå metallton som "One core." */
+  color: #111;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 48px);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.metal-box h2 {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  text-transform: uppercase;
+  color: #000;
+  /* Samma storlek i alla rutor. Följer skärmbredden, inte rutans bredd. */
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin: 0 0 0.35em;
+}
+/* Första rutans rubrik ryms på en rad (ca 24 × teckenstorleken) utom i smala rutor. */
+.hero-intro h2 {
+  white-space: nowrap;
+}
+@container (max-width: 640px) {
+  .hero-intro h2 {
+    white-space: normal;
+  }
+}
+.metal-box p {
+  margin: 0 0 1em;
+}
+.metal-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Två höga rutor bredvid varandra; staplas på smala skärmar */
+.metal-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+/* Bredvid varandra ända ner till mobilbredd; först där staplas de. */
+@media (max-width: 600px) {
+  .metal-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metal-box a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* ---------- About: varierade layouter ---------- */
+.about-block {
+  padding: clamp(32px, 5vw, 64px) 0;
+}
+.about-block .metal-box,
+.band {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+/* Två kolumner: ruta + bild/siffror */
+.split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+.split--figure {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.split--wide-left {
+  grid-template-columns: 1.4fr 1fr;
+}
+.split-visual {
+  margin: 0;
+  text-align: center;
+}
+.split-visual img {
+  width: 241px;
+  max-width: 70%;
+  height: auto;
+  margin: 0 auto;
+  animation: float 7s ease-in-out infinite;
+}
+.split-visual figcaption {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Stora siffror */
+.big-figure {
+  display: flex;
+  flex-direction: column;
+}
+.big-num {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-size: clamp(3.4rem, 9vw, 7rem);
+  line-height: 1;
+  padding-right: 0.3em; /* samma kursiva överhäng som .step-num */
+}
+.big-unit {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* Nyckeltal staplade bredvid en ruta */
+.stat-list {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.stat-list .card {
+  padding: 22px 24px;
+}
+.stat-list .card .num {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+/* Variantetiketter i en ruta */
+.chip-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.chip-list li {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border: 1.5px solid #111;
+  border-radius: 999px;
+}
+
+/* Mörkt band över hela bredden */
+.band {
+  margin: clamp(32px, 5vw, 64px) 0;
+  padding: clamp(56px, 8vw, 104px) 0;
+  background: rgba(5, 5, 6, 0.92);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.band-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+.band-title {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  line-height: 1.05;
+}
+.band p:not(.eyebrow) {
+  color: var(--muted);
+}
+.band-figures {
+  display: grid;
+  gap: 36px;
+}
+.band-figures > div {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--text);
+  padding-left: 24px;
+}
+
+/* ---------- Working principle: steg med ritningar ---------- */
+.step-head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.step-num {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1;
+  flex-shrink: 0;
+  /* Kursiva Postmaster-tecken sticker ut till höger; utan padding klipps
+     metalltoningen (background-clip: text) och rubriken hamnar ovanpå. */
+  padding-right: 0.3em;
+}
+.step-title {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  text-transform: uppercase;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  line-height: 1.2;
+  margin: 0;
+  max-width: 34em;
+}
+.drawing-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 3vw, 32px);
+}
+/* Ritningarna har vit bakgrund; multiply låter metalltoningen synas igenom. */
+.drawing {
+  margin: 0;
+  background: var(--metal);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+  padding: clamp(16px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.drawing img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.drawing figcaption {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #333;
+  text-align: center;
+}
+.drawing--wide {
+  padding: clamp(20px, 4vw, 48px);
+}
+@media (max-width: 700px) {
+  .drawing-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Exploded view: ritning + reservdelslista ---------- */
+.ev-layout {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.ev-layout .drawing a {
+  cursor: zoom-in;
+}
+.ev-side {
+  display: grid;
+  gap: 20px;
+}
+.ev-title {
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--text);
+}
+.parts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.parts th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--text);
+  padding: 10px 12px;
+}
+.parts td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.parts td:first-child,
+.parts td:last-child,
+.parts th:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+.parts tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+.parts .na {
+  color: var(--muted);
+}
+.ev-note {
+  background: var(--metal);
+  color: #111;
+  font-weight: 600;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+}
+.ev-note span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+@media (max-width: 960px) {
+  .ev-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Varianter, TC add-ons och kompatibilitetstabell ---------- */
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 16px;
+}
+.list-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+.list-foot {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 12px 0 0;
+}
+.list-text {
+  max-width: 62em;
+  margin: 0 0 24px;
+}
+.list-text p {
+  margin: 0 0 12px;
+}
+.parts--list td:first-child,
+.parts--list th:first-child {
+  text-align: left;
+}
+.parts--list td,
+.parts--list th {
+  white-space: nowrap;
+}
+.parts--list td.v {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: normal;
+}
+.parts--list td.price,
+.parts--list th.price {
+  text-align: right;
+  font-weight: 600;
+}
+.parts--list td.c,
+.parts--list th.c {
+  text-align: center;
+}
+.parts .muted-cell {
+  color: var(--muted);
+}
+.parts tbody tr.is-target {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+/* Varumärkesrader i kompatibilitetstabellen */
+.parts .brand-row th {
+  background: var(--metal);
+  color: #111;
+  font-family: "Postmaster", sans-serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  padding: 8px 12px;
+  scroll-margin-top: 110px;
+}
+.parts tbody tr.brand-row {
+  background: none;
+}
+.parts--chart td.v {
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.parts--chart td:first-child {
+  font-weight: 600;
+}
+.parts--chart a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.brand-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.brand-links a {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+.brand-links a:hover {
+  border-color: var(--text);
+}
+.list-note {
+  margin-top: 24px;
+  max-width: 40em;
+}
+.section-gap {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+/* Liten centrerad ruta */
+.metal-box--small {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+  font-style: normal; /* <address> är kursiv som standard */
+}
+
+@media (max-width: 860px) {
+  .split,
+  .split--figure,
+  .split--wide-left,
+  .band-grid {
+    grid-template-columns: 1fr;
+  }
+  .big-figure {
+    text-align: center;
+  }
+}
+
+.hero-lineart {
+  width: 241px; /* bildens egen storlek; större blir suddigt */
+  max-width: 70vw;
+  height: auto;
+  margin: clamp(32px, 5vw, 56px) auto 0;
+}
+
+.hero-visual {
+  position: relative;
+}
+.hero-visual img {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.8));
+  animation: float 7s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--header-h) + 8px);
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-visual {
+    order: -1;
+  }
+  .hero-visual img {
+    max-width: min(240px, 62vw);
+  }
+  .hero-lead {
+    margin-inline: auto;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+}
+
+/* ---------- Nedräkning ---------- */
+.countdown {
+  display: flex;
+  gap: clamp(10px, 2.5vw, 28px);
+  margin: 28px 0 0;
+}
+@media (max-width: 860px) {
+  .countdown {
+    justify-content: center;
+  }
+}
+.cd-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  padding: 12px 10px 10px;
+  border: 1px solid var(--line);
+  background: rgba(13, 14, 16, 0.7);
+  border-radius: var(--radius);
+}
+.cd-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cd-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.cd-done {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+/* ---------- Sektioner ---------- */
+.section {
+  padding: clamp(64px, 10vw, 120px) 0;
+}
+.section-head {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+.section-head h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+.statement {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  line-height: 1.4;
+  max-width: 24em;
+  font-weight: 500;
+}
+.statement strong {
+  color: var(--accent);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.card {
+  background: var(--surface);
+  padding: 32px 28px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.2s;
+}
+a.card:hover {
+  background: var(--surface-2);
+}
+.card .num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.card h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+}
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.card .more {
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ---------- Undersidor ---------- */
+.page-hero {
+  padding: calc(var(--header-h) + clamp(48px, 8vw, 96px)) 0 clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+.page-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+}
+.page-hero p {
+  color: var(--muted);
+  max-width: 40em;
+  font-size: 1.1rem;
+}
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.breadcrumb a {
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: var(--text);
+}
+
+/* ---------- Produkttabell ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.filter {
+  background: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.filter[aria-pressed="true"],
+.filter:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+.table-wrap {
+  position: relative; /* håller .visually-hidden i tabellhuvudet innanför sidan */
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: rgba(13, 14, 16, 0.85);
+}
+.ptable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+.ptable th,
+.ptable td {
+  text-align: left;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.ptable th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ptable tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ptable tbody tr:hover {
+  background: var(--surface-2);
+}
+.ptable tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ptable .pname {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.ptable .pname img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+.ptable .code {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+.ptable .go {
+  text-align: right;
+  color: var(--muted);
+}
+
+/* Mobil: varje rad blir ett kort */
+@media (max-width: 640px) {
+  .ptable {
+    min-width: 0;
+  }
+  .ptable thead {
+    display: none;
+  }
+  .ptable tr {
+    display: block;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ptable tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .ptable td {
+    display: block;
+    padding: 3px 0;
+    border: 0;
+    font-size: 0.92rem;
+  }
+  .ptable td:first-child {
+    margin-bottom: 6px;
+  }
+  .ptable td:nth-child(2) {
+    color: var(--muted);
+  }
+  .ptable .go {
+    display: none;
+  }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.badge-launching,
+.badge-available,
+.badge-verified {
+  color: var(--ok);
+}
+.badge-coming-soon,
+.badge-in-testing {
+  color: var(--warn);
+}
+.badge-on-request {
+  color: var(--muted);
+}
+
+/* ---------- Produktsida ---------- */
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+.product-visual {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  background: radial-gradient(circle at 50% 40%, #1c1e22 0%, var(--surface) 70%);
+  border: 1px solid var(--line);
+  padding: clamp(24px, 5vw, 56px);
+}
+.product-visual img {
+  margin: 0 auto;
+  max-height: 460px;
+}
+.product-info h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+.product-info .tagline {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+.product-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0;
+  display: grid;
+  gap: 10px;
+}
+.features li {
+  padding-left: 28px;
+  position: relative;
+}
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 14px;
+  height: 2px;
+  background: var(--text);
+}
+.specs {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 32px;
+}
+.specs th,
+.specs td {
+  text-align: left;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.specs th {
+  color: var(--muted);
+  font-weight: 500;
+  width: 42%;
+}
+.h-small {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+  margin-top: 36px;
+}
+.product-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.product-nav a {
+  text-decoration: none;
+  color: var(--muted);
+}
+.product-nav a:hover {
+  color: var(--text);
+}
+@media (max-width: 860px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+  .product-visual {
+    position: static;
+  }
+}
+
+/* ---------- Working principle ---------- */
+.stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+.stack-figure {
+  border: 1px solid var(--line);
+  background: rgba(13, 14, 16, 0.85);
+  padding: 24px;
+}
+.stack-figure svg text {
+  font-family: var(--font-display);
+}
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 28px;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--muted);
+}
+.steps h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  margin-bottom: 0.3em;
+}
+.steps p {
+  color: var(--muted);
+  margin: 0;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.compare > div {
+  background: var(--surface);
+  padding: 32px 28px;
+}
+.compare ul {
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+}
+.compare li {
+  margin-bottom: 0.5em;
+}
+@media (max-width: 860px) {
+  .stack,
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Sidfot och nyhetsbrev ---------- */
+.site-footer {
+  margin-top: clamp(48px, 8vw, 96px);
+  border-top: 1px solid var(--line);
+  background: rgba(5, 5, 6, 0.9);
+}
+.signup {
+  padding-top: clamp(40px, 6vw, 72px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+  scroll-margin-top: var(--header-h);
+}
+.signup-form {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 120px;
+  text-align: center;
+}
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+/* Adress | varumärke och copyright | sociala ikoner */
+.footer-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px 48px;
+  align-items: center;
+}
+.footer-inner p {
+  margin: 0;
+}
+.footer-address {
+  font-style: normal;
+  line-height: 1.7;
+}
+.footer-address strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+.footer-legal {
+  display: grid;
+  gap: 6px;
+  justify-self: center;
+  text-align: center;
+}
+.footer-social {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+/* ---------- Animationer ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-visual img {
+    animation: none;
+  }
+}
+
+/* Klaviyo visar inte formuläret för den som redan prenumererar (eller om
+   skriptet blockeras). Då döljs signup-ytan och alla "Get notified"-knappar.
+   site.js sätter body.has-signup när formuläret faktiskt har ritats ut. */
+body:not(.has-signup) .needs-signup,
+body:not(.has-signup) .signup {
+  display: none;
+}

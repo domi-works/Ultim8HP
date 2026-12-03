@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products — Ultim8HP</title>
+  <meta name="description" content="The Ultim8HP product line-up: the U8Core and bellhousing interfaces for ZF 8HP transmissions.">
+  <link rel="icon" href="assets/img/u8core.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="products">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Line-up</p>
+        <h1 class="display">Products</h1>
+        <p>Start with the Ultim8HP Core, then add the bellhousing interface for your engine. Select a product to see details and specifications.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:40px">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter products" id="filters"></div>
+        <div class="table-wrap">
+          <table class="ptable">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Type</th>
+                <th scope="col">Fits</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="visually-hidden">Details</span></th>
+              </tr>
+            </thead>
+            <tbody id="product-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const rows = document.getElementById("product-rows");
+      const filters = document.getElementById("filters");
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const categories = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+      let active = "All";
+
+      function render() {
+        rows.innerHTML = PRODUCTS.filter((p) => active === "All" || p.category === active)
+          .map((p) => {
+            const url = `product.html?id=${encodeURIComponent(p.id)}`;
+            return `<tr data-href="${url}">
+              <td><a class="pname" href="${url}"><img src="${esc(p.image)}" alt="" loading="lazy"><span>${esc(p.name)}<span class="code">${esc(p.code)}</span></span></a></td>
+              <td>${esc(p.category)}</td>
+              <td>${esc(p.fits)}</td>
+              <td><span class="badge badge-${slug(p.status)}">${esc(p.status)}</span></td>
+              <td class="go" aria-hidden="true">&rarr;</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      filters.innerHTML = categories
+        .map((c) => `<button class="filter" type="button" aria-pressed="${c === active}" data-cat="${esc(c)}">${esc(c)}</button>`)
+        .join("");
+      filters.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-cat]");
+        if (!b) return;
+        active = b.dataset.cat;
+        filters.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        render();
+      });
+
+      // Hela raden är klickbar; länken i första cellen finns kvar för tangentbord och skärmläsare.
+      rows.addEventListener("click", (e) => {
+        const tr = e.target.closest("tr[data-href]");
+        if (tr && !e.target.closest("a")) location.href = tr.dataset.href;
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

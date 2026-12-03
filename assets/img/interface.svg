@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Bellhousing interface (placeholder illustration)">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f5f7"/><stop offset=".35" stop-color="#9da2aa"/><stop offset=".55" stop-color="#e3e5e8"/><stop offset="1" stop-color="#4b4f55"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dce0"/><stop offset="1" stop-color="#3a3d42"/></linearGradient>
+    <radialGradient id="dark" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#2a2c30"/><stop offset="1" stop-color="#0b0c0d"/></radialGradient>
+    <circle id="bolt" cx="300" cy="40" r="11" fill="#0a0a0b" stroke="url(#edge)" stroke-width="2"/>
+  </defs>
+  <path d="M300 10 L520 90 L590 300 L520 510 L300 590 L80 510 L10 300 L80 90 Z" fill="url(#metal)"/>
+  <path d="M300 26 L510 102 L574 300 L510 498 L300 574 L90 498 L26 300 L90 102 Z" fill="url(#dark)"/>
+  <g>
+    <use href="#bolt"/><use href="#bolt" transform="rotate(45 300 300)"/><use href="#bolt" transform="rotate(90 300 300)"/><use href="#bolt" transform="rotate(135 300 300)"/>
+    <use href="#bolt" transform="rotate(180 300 300)"/><use href="#bolt" transform="rotate(225 300 300)"/><use href="#bolt" transform="rotate(270 300 300)"/><use href="#bolt" transform="rotate(315 300 300)"/>
+  </g>
+  <circle cx="300" cy="300" r="200" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <circle cx="300" cy="300" r="196" fill="#060607"/>
+  <circle cx="300" cy="300" r="196" fill="none" stroke="#1d1f22" stroke-width="10" stroke-dasharray="2 14"/>
+  <rect x="455" y="250" width="90" height="100" rx="14" fill="url(#metal)"/>
+  <circle cx="500" cy="300" r="28" fill="#060607"/>
+</svg>

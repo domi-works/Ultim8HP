@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — Ultim8HP</title>
+  <link rel="icon" href="assets/img/u8core.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="products">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero" style="border-bottom:0;padding-bottom:0">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="products.html">Products</a> / <span id="crumb"></span></nav>
+      </div>
+    </section>
+    <section class="section" style="padding-top:24px">
+      <div class="wrap" id="product"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const root = document.getElementById("product");
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const id = new URLSearchParams(location.search).get("id");
+      const i = PRODUCTS.findIndex((p) => p.id === id);
+      const p = PRODUCTS[i];
+
+      if (!p) {
+        document.getElementById("crumb").textContent = "Not found";
+        root.innerHTML = `<h1 class="display">Product not found</h1><p class="muted">We couldn't find that product.</p><a class="btn" href="products.html">All products</a>`;
+        return;
+      }
+
+      document.title = `${p.name} — Ultim8HP`;
+      const meta = document.createElement("meta");
+      meta.name = "description";
+      meta.content = p.tagline;
+      document.head.appendChild(meta);
+      document.getElementById("crumb").textContent = p.name;
+
+      const prev = PRODUCTS[(i - 1 + PRODUCTS.length) % PRODUCTS.length];
+      const next = PRODUCTS[(i + 1) % PRODUCTS.length];
+
+      root.innerHTML = `
+        <article class="product">
+          <div class="product-visual reveal"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div>
+          <div class="product-info">
+            <div class="product-meta"><span>${esc(p.code)}</span><span class="badge badge-${slug(p.status)}">${esc(p.status)}</span></div>
+            <h1 class="display">${esc(p.name)}</h1>
+            <p class="tagline">${esc(p.tagline)}</p>
+            ${p.description.map((d) => `<p>${esc(d)}</p>`).join("")}
+            <ul class="features">${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+            <h2 class="h-small">Specifications</h2>
+            <table class="specs"><tbody>
+              ${p.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}
+            </tbody></table>
+            <div class="hero-actions">
+              <a class="btn btn-solid needs-signup" href="#signup">Get notified</a>
+              <a class="btn" href="working-principle.html">How it works</a>
+            </div>
+          </div>
+        </article>
+        <nav class="product-nav" aria-label="More products">
+          <a href="product.html?id=${encodeURIComponent(prev.id)}">&larr; ${esc(prev.name)}</a>
+          <a href="product.html?id=${encodeURIComponent(next.id)}">${esc(next.name)} &rarr;</a>
+        </nav>`;
+      window.reveal();
+    })();
+  </script>
+</body>
+</html>

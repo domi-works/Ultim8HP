@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TC add-ons — Ultim8HP</title>
+  <meta name="description" content="Torque converter add-ons for the Ultim8HP bellhousing, and the torque converter compatibility chart for ZF 8HP45 to 8HP95.">
+  <link rel="icon" href="assets/img/u8core.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="tc">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Torque converters</p>
+        <h1 class="display">TC add-ons</h1>
+        <p>The Dodge 8HP70 Gen 1 torque converter is the base for all of our bellhousing kits. Using a different converter? Then an add-on might be required.</p>
+      </div>
+    </section>
+
+    <!-- 01: TC add-ons (7_TC_Add_ons.pdf) -->
+    <section class="about-block">
+      <div class="wrap">
+        <div class="step-head reveal">
+          <span class="step-num metal">01</span>
+          <h2 class="step-title">Add-on types</h2>
+        </div>
+        <div class="list-text reveal">
+          <p>The Dodge 8HP70 Gen 1 torque converter is used as the base for all of our bellhousing kits. If you intend to use a different torque converter, an add-on might be required. Check the <a href="tccc.html">torque converter compatibility chart</a> to see whether your converter needs one.</p>
+          <p>For some kits, the TC spigot diameter requires modification. This is described in the installation instructions for each kit.</p>
+        </div>
+        <div class="list-head reveal">
+          <p class="list-meta">7 add-on types</p>
+          <p class="list-meta">Prices in USD excl. VAT</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="parts parts--list">
+            <thead>
+              <tr><th scope="col">Part no.</th><th scope="col">Variant</th><th scope="col" class="c">Type</th><th scope="col" class="price">MSRP</th></tr>
+            </thead>
+            <tbody>
+              <tr id="tc-type-1"><td>25601001</td><td class="v">BMW N47/N57 Gen 1</td><td class="c">1</td><td class="price">50</td></tr>
+              <tr id="tc-type-2"><td>25601002</td><td class="v">Gen 2/Gen 3</td><td class="c">2</td><td class="price">95</td></tr>
+              <tr id="tc-type-3"><td>25601003</td><td class="v">Curved Gen 1/Gen 2/Gen 3</td><td class="c">3</td><td class="price">150</td></tr>
+              <tr id="tc-type-4"><td>25601004</td><td class="v">Jaguar/Land Rover 4-bolt</td><td class="c">4</td><td class="price">95</td></tr>
+              <tr id="tc-type-5"><td>25601005</td><td class="v">Jaguar/Land Rover 6-bolt</td><td class="c">5</td><td class="price">95</td></tr>
+              <tr id="tc-type-6"><td>25601006</td><td class="v">BMW N55</td><td class="c">6</td><td class="price">50</td></tr>
+              <tr id="tc-type-7"><td>25601007</td><td class="v">BMW N20</td><td class="c">7</td><td class="price">150</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hero-actions" style="justify-content:center">
+          <a class="btn" href="tccc.html">TC compatibility chart &rarr;</a>
+          <a class="btn" href="variants.html">Available variants &rarr;</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    // Markera den add-on-rad man hoppar till från kompatibilitetstabellen.
+    (function () {
+      const mark = () => {
+        document.querySelectorAll("tr.is-target").forEach((r) => r.classList.remove("is-target"));
+        const t = location.hash && document.querySelector(location.hash);
+        if (t && t.tagName === "TR") t.classList.add("is-target");
+      };
+      window.addEventListener("hashchange", mark);
+      mark();
+    })();
+  </script>
+</body>
+</html>

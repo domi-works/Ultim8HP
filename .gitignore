@@ -1,0 +1,7 @@
+# Lokala verktygsinställningar (Claude Code m.fl.)
+.claude/
+
+# Systemfiler
+Thumbs.db
+desktop.ini
+.DS_Store

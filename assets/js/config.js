@@ -2,10 +2,10 @@
 window.SITE_CONFIG = {
   // Lanseringstid för nedräkningen på startsidan (ISO 8601 med tidszon).
   // Uppskattad utifrån nedräkningen på den gamla WordPress-sajten. Bekräfta exakt tid.
-  launchDate: "2026-12-04T01:24:00+01:00",
+  launchDate: "2026-12-04T15:00:00+01:00",
 
   // Text som visas när nedräkningen har gått ut.
-  launchedText: "The Ultim8HP Core is here.",
+  launchedText: "The Ultim8HP Bellhousing kits are here.",
 
   // Klaviyo: samma konto och formulär som på den gamla sajten.
   // Formuläret designas och ändras i Klaviyo, inte här.

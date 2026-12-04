@@ -143,7 +143,11 @@
       const tick = () => {
         let left = Math.max(0, Math.floor((target - Date.now()) / 1000));
         if (left === 0) {
-          root.innerHTML = `<p class="cd-done">${CFG.launchedText || ""}</p>`;
+          // Nedräkningen står kvar på 00 överallt; texten läggs under den.
+          for (const [u] of units) nums[u].textContent = "00";
+          if (CFG.launchedText && !root.nextElementSibling?.classList.contains("cd-done")) {
+            root.insertAdjacentHTML("afterend", `<p class="cd-done">${CFG.launchedText}</p>`);
+          }
           clearInterval(timer);
           return;
         }

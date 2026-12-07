@@ -3,13 +3,21 @@
   const CFG = window.SITE_CONFIG || {};
 
   // Menyn i sidhuvudet. Loggan till vänster leder till startsidan.
+  // Ett menyval med "children" blir en rullgardin.
   const NAV = [
     { href: "about.html", label: "About Ultim8HP", page: "about" },
-    { href: "working-principle.html", label: "Working principle", page: "principle" },
-    { href: "exploded-view.html", label: "Exploded view", page: "exploded" },
-    { href: "variants.html", label: "Available variants", page: "variants" },
-    { href: "tccc.html", label: "Torque converters", page: "tccc" },
-    { href: "tc-add-ons.html", label: "TC add-ons", page: "tc" },
+    { href: "variants.html", label: "Bellhousings", page: "variants" },
+    { href: "u8core.html", label: "U8 Core", page: "u8core" },
+    {
+      label: "Tech info",
+      children: [
+        { href: "exploded-view.html", label: "Exploded view", page: "exploded" },
+        { href: "working-principle.html", label: "Working principle", page: "principle" },
+        { href: "tccc.html", label: "Torque converters", page: "tccc" },
+        { href: "tc-add-ons.html", label: "TC add-ons", page: "tc" },
+        { href: "billet-hybrid-cast.html", label: "Billet hybrid cast", page: "billet" },
+      ],
+    },
   ];
 
   const ICONS = {
@@ -46,12 +54,11 @@
           <span></span><span></span><span></span>
         </button>
         <nav id="site-nav" class="site-nav" aria-label="Main">
-          ${NAV.map(
-            (n) =>
-              `<a href="${n.href}"${n.page === current ? ' aria-current="page"' : ""}>${n.label}</a>`
-          ).join("")}
+          <a class="nav-home" href="index.html"${current === "home" ? ' aria-current="page"' : ""}>Ultim8HP</a>
+          ${NAV.map(navItem).join("")}
           <div class="nav-social">${socialLinks()}</div>
         </nav>
+        ${CFG.shopUrl ? `<a class="btn-shop" href="${CFG.shopUrl}">Shop Ultim8HP</a>` : ""}
       </div>`;
 
     const toggle = el.querySelector(".nav-toggle");
@@ -61,9 +68,46 @@
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
 
-    const onScroll = () => el.classList.toggle("is-scrolled", window.scrollY > 10);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    // Rullgardinen öppnas med hovring på dator och med klick/tangentbord överallt.
+    el.querySelectorAll(".nav-group").forEach((group) => {
+      const btn = group.querySelector(".nav-group-btn");
+      const setOpen = (open) => {
+        group.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      btn.addEventListener("click", () => setOpen(!group.classList.contains("is-open")));
+      group.addEventListener("focusout", (e) => {
+        if (!group.contains(e.relatedTarget)) setOpen(false);
+      });
+      group.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    });
+    document.addEventListener("click", (e) => {
+      el.querySelectorAll(".nav-group.is-open").forEach((g) => {
+        if (!g.contains(e.target)) {
+          g.classList.remove("is-open");
+          g.querySelector(".nav-group-btn").setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  }
+
+  function navLink(n) {
+    return `<a href="${n.href}"${n.page === current ? ' aria-current="page"' : ""}>${n.label}</a>`;
+  }
+
+  function navItem(n) {
+    if (!n.children) return navLink(n);
+    const active = n.children.some((c) => c.page === current);
+    return `
+      <div class="nav-group${active ? " is-active" : ""}">
+        <button class="nav-group-btn" type="button" aria-expanded="false">${n.label}</button>
+        <div class="nav-sub">${n.children.map(navLink).join("")}</div>
+      </div>`;
   }
 
   function renderFooter() {
@@ -181,10 +225,71 @@
     items.forEach((i) => io.observe(i));
   }
 
+  // Breda tabeller: dra i sidled med musen (som med fingret i mobilen) i stället
+  // för att leta upp scrollisten längst ner. En liten hint visas när det går.
+  function dragTables() {
+    document.querySelectorAll(".table-wrap").forEach((wrap) => {
+      const hint = document.createElement("p");
+      hint.className = "drag-hint";
+      hint.textContent = "Drag sideways to see all columns";
+      wrap.before(hint);
+
+      const update = () => {
+        const can = wrap.scrollWidth > wrap.clientWidth + 1;
+        wrap.classList.toggle("can-drag", can);
+        hint.hidden = !can;
+      };
+      update();
+      window.addEventListener("resize", update);
+      if (window.ResizeObserver) new ResizeObserver(update).observe(wrap);
+
+      let down = false;
+      let moved = false;
+      let startX = 0;
+      let startLeft = 0;
+      wrap.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0 || !wrap.classList.contains("can-drag")) return;
+        down = true;
+        moved = false;
+        startX = e.clientX;
+        startLeft = wrap.scrollLeft;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 4) {
+          moved = true;
+          wrap.classList.add("is-dragging");
+        }
+        if (moved) {
+          wrap.scrollLeft = startLeft - dx;
+          e.preventDefault();
+        }
+      });
+      window.addEventListener("pointerup", () => {
+        down = false;
+        wrap.classList.remove("is-dragging");
+      });
+      // Ett drag ska inte räknas som klick på en länk i tabellen.
+      wrap.addEventListener(
+        "click",
+        (e) => {
+          if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+          }
+        },
+        true
+      );
+    });
+  }
+
   renderHeader();
   renderFooter();
   startCountdowns();
   watchSignup();
+  dragTables();
   loadKlaviyo();
   // Sidor som bygger innehåll med JS anropar window.reveal() när de är klara.
   window.reveal = revealOnScroll;

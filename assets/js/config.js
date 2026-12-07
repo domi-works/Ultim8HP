@@ -14,6 +14,9 @@ window.SITE_CONFIG = {
     formId: "XW9uyE",
   },
 
+  // Knappen "Shop Ultim8HP" längst till höger i menyn.
+  shopUrl: "https://www.domi-works.com/collections/ultim8hp",
+
   social: {
     instagram: "https://www.instagram.com/domiworks.engineering/",
     facebook: "https://www.facebook.com/domiworks.engineering/",

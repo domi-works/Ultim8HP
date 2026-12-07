@@ -38,4 +38,4 @@ powershell -ExecutionPolicy Bypass -File tools\serve.ps1
 
 ## Publicera
 
-Ladda upp hela mappen (utom `tools/` och `.claude/`) till valfritt webbhotell eller till en statisk tjänst som Netlify, Cloudflare Pages eller GitHub Pages.
+Sajten laddas upp till Misshosting av Docker-containern `ultim8hp-publicera` på Synology (`/volume1/docker/Ultim8HP`). Se [PUBLISERING.md](PUBLISERING.md).

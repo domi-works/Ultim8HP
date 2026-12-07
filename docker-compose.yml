@@ -1,0 +1,18 @@
+# Ultim8HP på Synology (Container Manager → Projekt), mappen /volume1/docker/Ultim8HP.
+#
+# Containern är INGEN webbserver. Den laddar upp sajten till Misshosting och
+# stänger sedan av sig själv. Publicera = starta containern igen.
+# Sajtens filer läses direkt från mappen, så efter ändrade sidor/bilder räcker
+# det att starta containern – ingen ombyggnad behövs. Bygg bara om när något i
+# mappen publicering/ har ändrats.
+#
+# FTP-uppgifterna ligger i .env (bara på NAS:en, aldrig i Git). Se .env.example.
+services:
+  publicera:
+    build: ./publicering
+    image: ultim8hp-publicera
+    container_name: ultim8hp-publicera
+    restart: "no"
+    env_file: .env
+    volumes:
+      - ./:/site:ro

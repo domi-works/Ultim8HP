@@ -8,8 +8,10 @@ window.PRODUCTS = [
     code: "U8CORE",
     category: "Core",
     status: "Launching",
+    hideStatus: true, // visa inte statusbrickan på produktsidan
     fits: "ZF 8HP70 / 8HP75 / 8HP76",
     image: "assets/img/u8core.svg",
+    photo: "assets/img/u8core-photo-v3.jpg", // stor bild på produktsidan; image används i listan
     tagline: "The backbone of the next-generation Ultim8HP bellhousings.",
     description: [
       "The Ultim8HP Core is the new backbone of an entirely new product line-up for the next generation Ultim8HP bellhousings.",

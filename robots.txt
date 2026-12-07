@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ultim8hp.domi-works.com/sitemap.xml
